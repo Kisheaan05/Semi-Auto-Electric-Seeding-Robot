@@ -920,7 +920,7 @@
     });
 
     // Concept Generation Interactive Tabs (1–5)
-    const conceptsData = {
+const conceptsData = {
       1: {
         badge: 'CANDIDATE • RANK 2',
         badgeClass: 'bg-slate-200 text-slate-800',
@@ -932,7 +932,7 @@
         sf2Title: 'Telescoping Metal Tube',
         sf2Desc: 'Upper and lower metal tubes joined by a slip collar with thumb screw for height adjustment.',
         sf3Title: 'Single-Disk & Angled Press Wheel',
-        sf3Desc: 'Steel single disk slices a narrow furrow followed by a rubber angled press wheel.'
+        sf3Desc: 'Steel single disk slices a narrow furrow followed by a rubber angled press wheel.',
         image: 'assets/images/concept-1.png',
         caption: 'Figure: Concept Design 1 — Horizontal Cell Wheel, Telescoping Tube, Single-Disk Opener & Full Assembly'
       },
@@ -948,6 +948,7 @@
         sf2Desc: 'Translucent ribbed hose secured with worm-gear clamps; prone to slight seed trapping.',
         sf3Title: 'Chisel Tine & Drag Chain',
         sf3Desc: 'Hardened opener point breaks soil followed by a trailing drag chain for uneven soil cover.'
+        ,
         image: 'assets/images/concept-2.png',
         caption: 'Figure: Concept Design 2 — Servo Spoon Wheel, Flexible Corrugated Tube, Chisel Tine & Full Assembly'
       },
@@ -962,7 +963,7 @@
         sf2Title: '3D-Printed Funnel Chute',
         sf2Desc: 'Rigid FFF-printed tapered funnel with reinforced collar walls and modular mounting tabs.',
         sf3Title: 'Double-Disk & V-Wheels',
-        sf3Desc: 'Opposed disks cut a V-shaped trench closed by V-wheels; heavier linkage and higher cost.'
+        sf3Desc: 'Opposed disks cut a V-shaped trench closed by V-wheels; heavier linkage and higher cost.',
         image: 'assets/images/concept-3.png',
         caption: 'Figure: Concept Design 3 — Stepper Fluted Roller, 3D-Printed Funnel, Double-Disk & Full Assembly'
       },
@@ -977,7 +978,7 @@
         sf2Title: 'Direct Drop (No Tube)',
         sf2Desc: 'Open gravity fall straight into the furrow; zero tube jamming but susceptible to wind drift.',
         sf3Title: 'Runner Shoe & Drag Plate',
-        sf3Desc: 'Lightweight runner parts soil while a spring-loaded metal plate pulls dirt over seeds.'
+        sf3Desc: 'Lightweight runner parts soil while a spring-loaded metal plate pulls dirt over seeds.',
         image: 'assets/images/concept-4.png',
         caption: 'Figure: Concept Design 4 — Electric Brush & Slot Wheel, Direct Drop, Runner Shoe & Full Assembly'
       },
@@ -992,17 +993,18 @@
         sf2Title: 'Short Straight Rigid PVC Drop Tube',
         sf2Desc: 'Direct gravity fall through a smooth rigid tube minimizes seed bounce, friction, and jamming risk.',
         sf3Title: 'Leading Shoe Opener & Press Roller',
-        sf3Desc: 'Wedge shoe cuts a uniform trench ahead of the drop tube; trailing cylindrical roller compacts soil over seeds.'
+        sf3Desc: 'Wedge shoe cuts a uniform trench ahead of the drop tube; trailing cylindrical roller compacts soil over seeds.',
         image: 'assets/images/concept-5.png',
         caption: 'Figure: Concept Design 5 — NEMA 17 Vertical Rotor, Rigid PVC Tube, Shoe Opener & Full Assembly'
-
       }
     };
 
     document.querySelectorAll('.concept-tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        const c = conceptsData[btn.dataset.concept];
+        const key = btn.dataset.concept;
+        const c = conceptsData[key];
         if (!c) return;
+
         document.querySelectorAll('.concept-tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
@@ -1021,12 +1023,15 @@
 
         const conceptImg = document.getElementById('conceptImage');
         const conceptCaption = document.getElementById('conceptCaption');
-        conceptImg.src = c.image;
-        conceptImg.alt = `${c.title} engineering breakdown`;
-        conceptCaption.textContent = c.caption;
+        if (conceptImg) {
+          conceptImg.src = c.image;
+          conceptImg.alt = `${c.title} engineering breakdown`;
+        }
+        if (conceptCaption) {
+          conceptCaption.textContent = c.caption;
+        }
       });
     });
-
     // Scroll Reveal & Bar Fill Animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
