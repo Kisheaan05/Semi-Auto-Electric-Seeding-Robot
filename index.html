@@ -933,6 +933,8 @@
         sf2Desc: 'Upper and lower metal tubes joined by a slip collar with thumb screw for height adjustment.',
         sf3Title: 'Single-Disk & Angled Press Wheel',
         sf3Desc: 'Steel single disk slices a narrow furrow followed by a rubber angled press wheel.'
+        image: 'assets/images/concept-1.png',
+        caption: 'Figure: Concept Design 1 — Horizontal Cell Wheel, Telescoping Tube, Single-Disk Opener & Full Assembly'
       },
       2: {
         badge: 'CANDIDATE • RANK 3',
@@ -946,6 +948,8 @@
         sf2Desc: 'Translucent ribbed hose secured with worm-gear clamps; prone to slight seed trapping.',
         sf3Title: 'Chisel Tine & Drag Chain',
         sf3Desc: 'Hardened opener point breaks soil followed by a trailing drag chain for uneven soil cover.'
+        image: 'assets/images/concept-2.png',
+        caption: 'Figure: Concept Design 2 — Servo Spoon Wheel, Flexible Corrugated Tube, Chisel Tine & Full Assembly'
       },
       3: {
         badge: 'CANDIDATE • RANK 5',
@@ -959,6 +963,8 @@
         sf2Desc: 'Rigid FFF-printed tapered funnel with reinforced collar walls and modular mounting tabs.',
         sf3Title: 'Double-Disk & V-Wheels',
         sf3Desc: 'Opposed disks cut a V-shaped trench closed by V-wheels; heavier linkage and higher cost.'
+        image: 'assets/images/concept-3.png',
+        caption: 'Figure: Concept Design 3 — Stepper Fluted Roller, 3D-Printed Funnel, Double-Disk & Full Assembly'
       },
       4: {
         badge: 'CANDIDATE • RANK 4',
@@ -972,6 +978,8 @@
         sf2Desc: 'Open gravity fall straight into the furrow; zero tube jamming but susceptible to wind drift.',
         sf3Title: 'Runner Shoe & Drag Plate',
         sf3Desc: 'Lightweight runner parts soil while a spring-loaded metal plate pulls dirt over seeds.'
+        image: 'assets/images/concept-4.png',
+        caption: 'Figure: Concept Design 4 — Electric Brush & Slot Wheel, Direct Drop, Runner Shoe & Full Assembly'
       },
       5: {
         badge: '★ SELECTED FINAL CONCEPT • RANK 1',
@@ -985,6 +993,9 @@
         sf2Desc: 'Direct gravity fall through a smooth rigid tube minimizes seed bounce, friction, and jamming risk.',
         sf3Title: 'Leading Shoe Opener & Press Roller',
         sf3Desc: 'Wedge shoe cuts a uniform trench ahead of the drop tube; trailing cylindrical roller compacts soil over seeds.'
+        image: 'assets/images/concept-5.png',
+        caption: 'Figure: Concept Design 5 — NEMA 17 Vertical Rotor, Rigid PVC Tube, Shoe Opener & Full Assembly'
+
       }
     };
 
@@ -1007,6 +1018,12 @@
         document.getElementById('cSf2Desc').textContent = c.sf2Desc;
         document.getElementById('cSf3Title').textContent = c.sf3Title;
         document.getElementById('cSf3Desc').textContent = c.sf3Desc;
+
+        const conceptImg = document.getElementById('conceptImage');
+        const conceptCaption = document.getElementById('conceptCaption');
+        conceptImg.src = c.image;
+        conceptImg.alt = `${c.title} engineering breakdown`;
+        conceptCaption.textContent = c.caption;
       });
     });
 
