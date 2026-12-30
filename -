@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semi-Auto Electric Seeding Robot | BMKU 3343 Group 6 (FTKM UTeM)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --ink: #17231b;
+      --muted: #4e6154;
+      --accent: #1f6f43;
+      --accent-dark: #144b2d;
+      --accent-soft: #e6f2eb;
+      --border: #d6e2d9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff;
+      padding: 3.5rem 1.25rem 3rem;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: 0 auto 1.4rem;
+      opacity: 0.94;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(23, 35, 27, 0.04);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.9rem;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 0.4rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .kpi {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+    }
+
+    .kpi span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tabs button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .highlight-row {
+      background: #eef8f1;
+      font-weight: 600;
+    }
+
+    .gantt-wrap {
+      overflow-x: auto;
+    }
+
+    .gantt-table th, .gantt-table td {
+      text-align: center;
+      min-width: 34px;
+      padding: 0.45rem;
+    }
+
+    .gantt-table td:first-child, .gantt-table th:first-child {
+      text-align: left;
+      min-width: 240px;
+    }
+
+    .bar {
+      display: block;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .team-list li {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">BMKU 3343 Engineering Design • Group 6 • FTKM UTeM</div>
+    <h1>Semi-Auto Electric Seeding Robot</h1>
+    <p>
+      RC-controlled low-compaction seed planting vehicle featuring a front-mounted seed hopper and
+      metering assembly, straight rigid PVC drop tube, leading shoe opener, and rear press roller.
+    </p>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#concepts">Concepts & Specs</a>
+      <a href="#matrix">Selection Matrix</a>
+      <a href="#bom">BOM</a>
+      <a href="#gantt">14-Week Gantt</a>
+      <a href="#team">Team</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview">
+      <h2>Project Overview & Key Targets</h2>
+      <div class="grid-4">
+        <div class="kpi">
+          <strong>±5 mm</strong>
+          <span>Target Spacing Error (≥90% within ±15%)</span>
+        </div>
+        <div class="kpi">
+          <strong>10–15 kg</strong>
+          <span>Dry Mass (&lt;35 kg Low Compaction)</span>
+        </div>
+        <div class="kpi">
+          <strong>0.5–4.0 cm</strong>
+          <span>Adjustable Planting Depth</span>
+        </div>
+        <div class="kpi">
+          <strong>RM 225.10</strong>
+          <span>Est. BOM (&lt; RM 350.00 Ceiling)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <h2>Concept Designs & Product Specifications</h2>
+      <div class="tabs" role="tablist">
+        <button class="active" data-tab="concept5">Concept 5 (Selected)</button>
+        <button data-tab="allconcepts">All 5 Concepts</button>
+        <button data-tab="specs">PDS Table</button>
+      </div>
+
+      <div id="concept5" class="tab-panel active">
+        <p>
+          <strong>Selected Final Concept:</strong> Option 1 (Motorized Vertical Rotor / NEMA 17 Stepper) +
+          Option 1 (Short Straight Rigid PVC Drop Tube) + Option 1 (Leading Shoe Furrow Opener &amp;
+          Rear Cylindrical Press Roller) on a 600 × 400 × 450 mm 4-wheel electric RC chassis.
+        </p>
+      </div>
+
+      <div id="allconcepts" class="tab-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Concept</th>
+              <th>Metering (SF-1)</th>
+              <th>Delivery (SF-2)</th>
+              <th>Place &amp; Cover (SF-3)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Concept 1</td>
+              <td>Motorized Horizontal Cell Wheel</td>
+              <td>Telescoping Metal Tube</td>
+              <td>Single-Disk &amp; Angled Press Wheel</td>
+            </tr>
+            <tr>
+              <td>Concept 2</td>
+              <td>Servo-Driven Spoon Wheel</td>
+              <td>Flexible Corrugated Tube</td>
+              <td>Chisel Tine &amp; Drag Chain</td>
+            </tr>
+            <tr>
+              <td>Concept 3</td>
+              <td>Stepper Fluted Roller</td>
+              <td>3D-Printed Funnel Chute</td>
+              <td>Double-Disk &amp; V-Wheels</td>
+            </tr>
+            <tr>
+              <td>Concept 4</td>
+              <td>Electric Brush &amp; Slot Wheel</td>
+              <td>Direct Drop (No Tube)</td>
+              <td>Runner Shoe &amp; Drag Plate</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>Concept 5 (Selected)</td>
+              <td>Motorized Vertical Rotor</td>
+              <td>Short Straight Rigid PVC Tube</td>
+              <td>Shoe Opener &amp; Cylindrical Press Roller</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="specs" class="tab-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Target / Range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Overall Dimensions (L × W × H)</td><td>Approx. 600 mm × 400 mm × 450 mm</td></tr>
+            <tr><td>Dry Mass (without seeds)</td><td>10–15 kg</td></tr>
+            <tr><td>Seed Hopper Capacity</td><td>1.5–2.0 Liters</td></tr>
+            <tr><td>Operating Speed</td><td>0.3–0.8 m/s (approx. 1.1–2.9 km/h)</td></tr>
+            <tr><td>In-Row Seed Spacing</td><td>Adjustable 5–30 cm</td></tr>
+            <tr><td>Control &amp; Fail-Safe</td><td>2.4 GHz RC + Arduino/ESP32 + encoder; cutoff &lt; 0.5 s</td></tr>
+            <tr><td>Power &amp; Runtime</td><td>24V LiFePO4 / Li-ion; target 1.5–4.0 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="matrix">
+      <h2>Weighted Decision Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Weight</th>
+            <th>C1</th>
+            <th>C2</th>
+            <th>C3</th>
+            <th>C4</th>
+            <th>C5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Spacing Accuracy</td><td>25%</td><td>4 (1.00)</td><td>3 (0.75)</td><td>4 (1.00)</td><td>2 (0.50)</td><td>5 (1.25)</td></tr>
+          <tr><td>Low Soil Compaction</td><td>20%</td><td>3 (0.60)</td><td>4 (0.80)</td><td>3 (0.60)</td><td>4 (0.80)</td><td>5 (1.00)</td></tr>
+          <tr><td>Fabrication Cost</td><td>25%</td><td>3 (0.75)</td><td>3 (0.75)</td><td>2 (0.50)</td><td>4 (1.00)</td><td>5 (1.25)</td></tr>
+          <tr><td>Anti-Jamming &amp; Depth</td><td>15%</td><td>4 (0.60)</td><td>3 (0.45)</td><td>4 (0.60)</td><td>2 (0.30)</td><td>4 (0.60)</td></tr>
+          <tr><td>Energy Efficiency</td><td>15%</td><td>3 (0.45)</td><td>4 (0.60)</td><td>3 (0.45)</td><td>4 (0.60)</td><td>4 (0.60)</td></tr>
+          <tr class="highlight-row">
+            <td>Weighted Total (Rank)</td>
+            <td>100%</td>
+            <td>3.40 (#2)</td>
+            <td>3.35 (#3)</td>
+            <td>3.15 (#5)</td>
+            <td>3.20 (#4)</td>
+            <td>4.70 (#1)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="bom">
+      <h2>Preliminary Bill of Materials (BOM)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Subsystem / Component</th>
+            <th>Estimated Cost (RM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Aluminum 2020 Chassis &amp; Brackets</td><td>90.00</td></tr>
+          <tr><td>NEMA 17 Stepper &amp; 3D-Printed Disc</td><td>50.60</td></tr>
+          <tr><td>2.4 GHz RC Transmitter &amp; Receiver</td><td>30.00</td></tr>
+          <tr><td>24V 10Ah LiFePO4 &amp; 20W Solar Panel</td><td>28.50</td></tr>
+          <tr><td>12V DC Geared Motors + Encoders (×2)</td><td>26.00</td></tr>
+          <tr class="highlight-row"><td>Total Estimated Cost (RM 124.90 under ceiling)</td><td>225.10</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="gantt">
+      <h2>14-Week Project Gantt Chart</h2>
+      <div class="gantt-wrap">
+        <table class="gantt-table" id="ganttTable"></table>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2>Group 6 Members</h2>
+      <ul class="team-list">
+        <li><strong>Kisheaan A/L Prathaban</strong><br />B132410417</li>
+        <li><strong>Dhiveneshvar A/L Remesh</strong><br />B132410394</li>
+        <li><strong>Shivanantini A/P Ravee</strong><br />B132410364</li>
+        <li><strong>Kogullandren A/L Satiyamurtiy</strong><br />B132410425</li>
+        <li><strong>Sivakuhan A/L Veeriah Thevar</strong><br />B132410347</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    BMKU 3343 Engineering Design • Fakulti Kejuruteraan Mekanikal (FTKM), UTeM
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".tabs button");
+    const panels = document.querySelectorAll(".tab-panel");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const tasks = [
+      { name: "1. Proposal & Literature Review", start: 1, end: 3 },
+      { name: "2. PDS, Requirements & BOM", start: 3, end: 4 },
+      { name: "3. Sub-Functions & Concept Matrix", start: 4, end: 6 },
+      { name: "4. Detailed CAD & Sizing", start: 6, end: 9 },
+      { name: "5. Procurement & Fabrication", start: 8, end: 11 },
+      { name: "6. Control, Wiring & Testing", start: 11, end: 13 },
+      { name: "7. Final Report & Demo", start: 13, end: 14 }
+    ];
+
+    const ganttTable = document.getElementById("ganttTable");
+    let html = "<thead><tr><th>Phase</th>";
+    for (let w = 1; w <= 14; w++) html += `<th>W${w}</th>`;
+    html += "</tr></thead><tbody>";
+    tasks.forEach((t) => {
+      html += `<tr><td>${t.name}</td>`;
+      for (let w = 1; w <= 14; w++) {
+        const active = w >= t.start && w <= t.end;
+        html += `<td>${active ? '<span class="bar"></span>' : ""}</td>`;
+      }
+      html += "</tr>";
+    });
+    html += "</tbody>";
+    ganttTable.innerHTML = html;
+  </script>
+</body>
+</html>
